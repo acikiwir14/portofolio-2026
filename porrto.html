@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rizki Ilhamdi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --neon: #00FF41;
+    --neon-dim: rgba(0,255,65,0.15);
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #0a0a0a;
+    --mid: #111111;
+    --muted: #555555;
+    --border: 2px solid #00FF41;
+    /* 9:16 container */
+    --w: min(100vw, calc(100vh * 9 / 16));
+    --h: calc(var(--w) * 16 / 9);
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #050505;
+    display: flex;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    cursor: crosshair;
+    overflow-x: hidden;
+  }
+
+  /* 9:16 wrapper */
+  .phone-wrap {
+    width: var(--w);
+    min-height: var(--h);
+    background: var(--black);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: var(--border);
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--neon);
+    letter-spacing: 4px;
+  }
+  .nav-logo:hover { animation: glitch 0.3s infinite; }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    border: var(--border);
+  }
+  .nav-links a {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    padding: 7px 12px;
+    border-right: var(--border);
+    transition: background 0.1s, color 0.1s;
+  }
+  .nav-links a:last-child { border-right: none; }
+  .nav-links a:hover { background: var(--neon); color: var(--black); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: calc(var(--w) * 16 / 9);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 20px 40px;
+    position: relative;
+    border-bottom: var(--border);
+    overflow: hidden;
+  }
+  .hero-scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,255,65,0.015) 2px,
+      rgba(0,255,65,0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 24vw, 160px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,255,65,0.12);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 6px;
+    animation: flicker 4s infinite;
+  }
+  .hero-year {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--neon);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 22vw, 120px);
+    line-height: 0.85;
+    letter-spacing: -1px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s forwards;
+  }
+  .hero-name span { color: var(--neon); }
+  .hero-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--neon);
+    margin: 20px 0;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+  .hero-desc {
+    font-size: 11px;
+    line-height: 1.85;
+    color: #888;
+    border-left: 2px solid var(--neon);
+    padding-left: 12px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.65s forwards;
+  }
+  .hero-desc strong { color: #ccc; }
+  .hero-cta {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: var(--black);
+    background: var(--neon);
+    padding: 12px 28px;
+    border: 2px solid var(--neon);
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+  .hero-cta:hover { background: transparent; color: var(--neon); }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--neon);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 9px 0;
+    border-bottom: var(--border);
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-inner span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+    color: var(--black);
+    margin-right: 48px;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 52px 20px;
+    border-bottom: var(--border);
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--neon);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 16vw, 80px);
+    letter-spacing: 1px;
+    line-height: 0.95;
+    margin-bottom: 36px;
+    color: var(--white);
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--gray); }
+  .age-badge {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--neon);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .about-manifesto {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #aaa;
+    margin-bottom: 36px;
+  }
+  .about-manifesto strong { color: var(--neon); }
+  .skills-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .skills-list { list-style: none; }
+  .skills-list li {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 0;
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #999;
+    transition: color 0.1s, padding-left 0.15s;
+  }
+  .skills-list li:hover { color: var(--neon); padding-left: 6px; }
+  .skills-list li::after {
+    content: '▸';
+    color: var(--neon);
+    font-size: 12px;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--black); }
+  .projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: var(--border);
+  }
+  .project-card {
+    padding: 24px 20px;
+    border-bottom: var(--border);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .project-card:last-child { border-bottom: none; }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--neon);
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+  .project-card:hover::before,
+  .project-card:active::before { transform: translateX(0); }
+  .project-card:hover *,
+  .project-card:active * { color: var(--black) !important; border-color: var(--black) !important; }
+  .project-card > * { position: relative; z-index: 1; }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: #222;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .project-type {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--neon);
+    text-transform: uppercase;
+    border: 1px solid var(--neon);
+    padding: 3px 8px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .project-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--white);
+    line-height: 1.1;
+    transition: color 0.15s;
+  }
+  .project-desc {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #666;
+    transition: color 0.15s;
+  }
+  .project-arrow {
+    display: inline-flex;
+    width: 32px; height: 32px;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    align-items: center; justify-content: center;
+    font-size: 16px;
+    align-self: flex-end;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  /* ── STATS ── */
+  #stats {
+    background: var(--mid);
+    padding: 40px 20px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--neon);
+    border: var(--border);
+  }
+  .stat-item {
+    background: var(--mid);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--neon);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--gray); }
+  .contact-email {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(18px, 5.5vw, 32px);
+    color: var(--neon);
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--neon);
+    padding-bottom: 4px;
+    display: inline-block;
+    word-break: break-all;
+    margin-bottom: 32px;
+    transition: color 0.1s;
+  }
+  .contact-email:hover { color: var(--white); border-color: var(--white); }
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: var(--border);
+    margin-bottom: 40px;
+  }
+  .social-links a {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 8px;
+    border-right: var(--border);
+    color: #888;
+    text-align: center;
+    transition: background 0.1s, color 0.1s;
+  }
+  .social-links a:last-child { border-right: none; }
+  .social-links a:hover,
+  .social-links a:active { background: var(--neon); color: var(--black); }
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 9px;
+    color: #333;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 1px solid #1a1a1a;
+    padding-top: 20px;
+  }
+
+  /* ── CORNER DECO ── */
+  .corner {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--neon);
+    border-style: solid;
+    opacity: 0.4;
+  }
+  .corner-tl { top: 72px; left: 8px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: 72px; right: 8px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 12px; left: 8px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 12px; right: 8px; border-width: 0 2px 2px 0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    91% { opacity: 1; }
+    92% { opacity: 0.3; }
+    93% { opacity: 1; }
+    95% { opacity: 0.1; }
+    96% { opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glitch {
+    0%   { text-shadow: 2px 0 var(--neon), -2px 0 #ff0040; }
+    25%  { text-shadow: -2px 0 var(--neon), 2px 0 #ff0040; }
+    50%  { text-shadow: 2px 2px var(--neon), -2px -2px #ff0040; }
+    75%  { text-shadow: 0 0 8px var(--neon); }
+    100% { text-shadow: -2px 0 var(--neon), 2px 0 #ff0040; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .blink { animation: blink 1s step-end infinite; }
+
+  /* desktop: center the phone */
+  @media (min-width: 600px) {
+    body { padding: 24px 0; align-items: flex-start; }
+    .phone-wrap {
+      border-left: var(--border);
+      border-right: var(--border);
+      box-shadow: 0 0 60px rgba(0,255,65,0.08), 0 0 120px rgba(0,255,65,0.04);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+
+  <!-- decorative corners -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-logo">RIZKI<span style="color:#fff">.</span></div>
+    <div class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#projects">WORK</a>
+      <a href="#contact">HMU</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-scanlines"></div>
+    <div class="hero-bg-text">2026</div>
+    <div class="hero-year">PORTOFOLIO_2026</div>
+    <div class="hero-content">
+      <div class="hero-tag">// Graphic Designer<span class="blink">_</span></div>
+      <div class="hero-name">RIZKI<br><span>ILHAMDI.</span></div>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">
+        Bukan desainer biasa.<br>
+        <strong>Visual yang berani. Motion yang tajam.</strong><br>
+        No filter. No excuse. Just raw design.
+      </p>
+      <a class="hero-cta" href="#projects">LIHAT KARYA →</a>
+    </div>
+  </section>
+
+  <!-- ── TICKER ── -->
+  <div class="ticker">
+    <div class="ticker-inner"
+    background-color="#000000">
+      <span>GRAPHIC DESIGN</span>
+      <span>MOTION GRAPHICS</span>
+      <span>BRANDING</span>
+      <span>VISUAL IDENTITY</span>
+      <span>ANIMATION</span>
+      <span>ART DIRECTION</span>
+      <span>GRAPHIC DESIGN</span>
+      <span>MOTION GRAPHICS</span>
+      <span>BRANDING</span>
+      <span>VISUAL IDENTITY</span>
+      <span>ANIMATION</span>
+      <span>ART DIRECTION</span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="section-label">// 01 — TENTANG</div>
+    <div class="section-title">SIAPA<br>SAYA?</div>
+    <div class="age-badge">22</div>
+    <p class="about-manifesto">
+      Desainer grafis &amp; yang percaya bahwa <strong>desain yang baik harus acikiwir</strong>, bukan cuma dilihat.<br><br>
+      Berbasis di <strong>Batam</strong>.<br><br>
+      Setiap piksel punya tujuan. Setiap gerakan punya makna.
+    </p>
+    <div class="skills-label">// Stack &amp; Tools</div>
+    <ul class="skills-list">
+      <li>Graphic Design</li>
+      <li>Motion Graphics</li>
+      <li>Brand Identity</li>
+      <li>After Effects / Premiere</li>
+      <li>Adobe Illustrator</li>
+      <li>Figma (UI/UX)</li>
+      <li>Illustrations</li>
+    </ul>
+  </section>
+
+  <!-- ── STATS ── -->
+  <section id="stats" style="padding:0; border-bottom: var(--border);">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">22</div>
+        <div class="stat-label">Tahun</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Tahun Exp</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Tools</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Kreativitas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <div class="section-label">// 02 — PROYEK</div>
+    <div class="section-title">MY<br>WORK.</div>
+    <div class="projects-grid">
+
+      <a href="gallery.html" class="project-card">
+        <div class="project-header">
+          <div class="project-num">01</div>
+          <div class="project-type">Branding</div>
+        </div>
+        <div class="project-name">Crehaus.ID</div>
+        <p class="project-desc">Studio Creative untuk menghasilkan karya dan ide-ide menarik yang out of the box.</p>
+        <div class="project-arrow">→</div>
+      </a>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-num">02</div>
+          <div class="project-type">Motion</div>
+        </div>
+        <div class="project-name">Motion Graphics</div>
+        <p class="project-desc">Opening sequence animasi untuk pembukaan acara penting &amp; animasi text untuk tugas mahasiswa.</p>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <div class="project-card" style="opacity:0.5;">
+        <div class="project-header">
+          <div class="project-num">03</div>
+          <div class="project-type">Coming Soon</div>
+        </div>
+        <div class="project-name">???</div>
+        <p class="project-desc">dalam proses. Stay tuned.</p>
+        <div class="project-arrow">…</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="section-label">// 03 — KONTAK</div>
+    <div class="section-title">HUBUNGI<br>SAYA.</div>
+    <a class="contact-email" href="mailto:rizkiilhamdi01@gmail.com">
+      rizkiilhamdi01<br>@gmail.com
+    </a>
+    <div class="social-links">
+      <a href="https://www.instagram.com/achick14/" target="_blank">INSTA</a>
+      <a href="https://www.behance.net/rizkiilhamdi" target="_blank">BEHANCE</a>
+      <a href="https://www.linkedin.com/in/rizki-ilhamdi-271bb1253/" target="_blank">LINKEDIN</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 — Rizki Ilhamdi</span>
+      <span>Dibuat dengan ACIKIWIR</span>
+    </div>
+  </section>
+
+</div><!-- /phone-wrap -->
+</body>
+</html>
